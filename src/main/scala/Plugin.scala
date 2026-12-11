@@ -2,7 +2,7 @@ import gitbucket.core.controller.Context
 import gitbucket.core.controller.ControllerBase
 import gitbucket.core.plugin.Link
 import gitbucket.core.service.RepositoryService.RepositoryInfo
-import gitbucket.plugin.pages.{PagesController, PagesHook}
+import gitbucket.plugin.pages.{PagesAccountHook, PagesController, PagesHook}
 import io.github.gitbucket.solidbase.migration.{SqlMigration, LiquibaseMigration}
 import io.github.gitbucket.solidbase.model.Version
 
@@ -36,7 +36,8 @@ class Plugin extends gitbucket.core.plugin.Plugin {
     new Version("1.8.0"),
     new Version("1.9.0"),
     new Version("1.10.0"),
-    new Version("1.11.0")
+    new Version("1.11.0"),
+    new Version("1.12.0")
   )
 
   override val controllers: Seq[(String, ControllerBase)] = Seq("/*" -> new PagesController)
@@ -45,4 +46,6 @@ class Plugin extends gitbucket.core.plugin.Plugin {
     Seq((repository: RepositoryInfo, context: Context) => Some(Link("pages", "Pages", s"settings/pages")))
 
   override val repositoryHooks = Seq(new PagesHook)
+
+  override val accountHooks = Seq(new PagesAccountHook)
 }
