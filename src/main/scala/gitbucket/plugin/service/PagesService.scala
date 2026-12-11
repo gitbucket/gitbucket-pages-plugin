@@ -35,6 +35,9 @@ trait PagesService {
       .map(t => t.userName)
       .update(newUserName)
 
+  def renameOwner(oldUserName: String, newUserName: String)(implicit s: Session): Unit =
+    Pages.filter(t => t.userName === oldUserName.bind).map(t => t.userName).update(newUserName)
+
   def deletePageOptions(userName: String, repositoryName: String)(implicit s: Session): Unit = {
     Pages.filter(t => (t.userName === userName.bind) && (t.repositoryName === repositoryName.bind)).delete
   }
